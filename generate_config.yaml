@@ -1,0 +1,3 @@
+database: database.db
+metric_package_names: []
+repo: git@github.com:asottile/git-code-debt
