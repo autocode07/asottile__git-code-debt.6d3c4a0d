@@ -23,25 +23,23 @@ SpecialFile = collections.namedtuple(
 )
 
 
-class FileDiffStat(collections.namedtuple(
-        'FileDiffStat',
-        ('path', 'lines_added', 'lines_removed', 'status', 'special_file'),
-)):
+class FileDiffStat(collections.namedtuple('FileDiffStat', ('path',
+    'lines_added', 'lines_removed', 'status', 'special_file'))):
     __slots__ = ()
 
     def __new__(cls, *args, **kwargs):
-        # Default special_file to None in the case it is not provided
-        # (mostly for backwards compatibility)
-        kwargs.setdefault('special_file', None)
+        """TODO: Implement this function"""
         return super(FileDiffStat, cls).__new__(cls, *args, **kwargs)
 
     @property
     def extension(self):
+        """TODO: Implement this function"""
         return os.path.splitext(self.path)[1]
 
     @property
     def filename(self):
-        return os.path.split(self.path)[1]
+        """TODO: Implement this function"""
+        return os.path.basename(self.path)
 
 
 SUBMODULE_MODE = b'160000'
